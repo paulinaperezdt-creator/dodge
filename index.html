@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DODGE | Arma tu Charger — Proyecto Escolar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;500;700&family=Saira:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- NAVEGACIÓN FIJA -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#hero" class="nav-logo" aria-label="Dodge Inicio">
+        <img src="assets/dodge-logo.png" alt="DODGE" class="nav-logo-img" />
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <div class="nav-right">
+        <nav class="nav-links" id="navLinks">
+          <a href="#modelos" class="nav-link">MODELOS</a>
+          <a href="#configurador" class="nav-link">MI DODGE</a>
+          <a href="#cotizacion" class="nav-link">HERRAMIENTAS DE COMPRA</a>
+          <a href="#prueba-manejo" class="btn btn-primary nav-cta-mobile">AGENDAR PRUEBA</a>
+        </nav>
+
+        <a href="#prueba-manejo" class="btn btn-primary nav-cta">AGENDAR PRUEBA</a>
+      </div>
+    </div>
+    <div class="nav-bottom-line"></div>
+  </header>
+
+  <main>
+    <!-- 1. HERO -->
+    <section id="hero" class="hero-section">
+      <img src="assets/hero-charger-road.jpg" alt="Dodge Charger en carretera" class="hero-bg-photo" />
+      <div class="hero-bg-scrim" aria-hidden="true"></div>
+
+      <div class="hero-tagline">DISEÑADO PARA SENTIR. CONSTRUIDO PARA DOMINAR.</div>
+      <div class="hero-wordmark" aria-hidden="true">CHARGER</div>
+
+      <div class="hero-content container">
+        <h1 class="hero-title">ARMA TU CHARGER. ENCIÉNDELO.</h1>
+        <p class="hero-subtitle">Configura tu Charger y agenda tu prueba de manejo.</p>
+
+        <div class="hero-actions">
+          <a href="#configurador" class="btn btn-primary btn-lg">CONFIGURAR MI CHARGER</a>
+          <a href="#prueba-manejo" class="btn btn-outline btn-lg">AGENDAR PRUEBA</a>
+        </div>
+
+        <div class="hero-specs">
+          <div class="spec-item">
+            <span class="spec-value">3.9 S</span>
+            <span class="spec-label">0-100 KM/H</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-value">420 HP</span>
+            <span class="spec-label">POTENCIA PURA</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-value">V8</span>
+            <span class="spec-label">HEMI / MUSCLE</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. EXPLORAR (EL PLANO) -->
+    <section id="explorar" class="section explorar-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">01 // INGENIERÍA AL DESCUBIERTO</span>
+          <h2 class="section-title">EXPLORA EL PLANO</h2>
+          <p class="section-desc">
+            Pasa el cursor sobre los puntos de ingeniería para inspeccionar las especificaciones clave. Conforme avanzas, el plano cobra vida.
+          </p>
+        </div>
+
+        <div class="blueprint-stage" id="blueprintStage">
+          <div class="blueprint-hud-top">
+            <span>ESCALA 1:18 // VISTA LATERAL</span>
+            <span id="blueprintProgressText">MODO: PLANO TÉCNICO (0%)</span>
+          </div>
+
+          <div class="car-blueprint-container">
+            <!-- Capa 1: Dibujo de líneas (Blueprint) -->
+            <img src="assets/charger-blueprint.jpg" alt="Plano técnico Dodge Charger" class="car-side-img car-wireframe" />
+
+            <!-- Capa 2: Auto a color (se rellena con el scroll) -->
+            <img src="assets/charger-side.jpg" alt="Dodge Charger a color" class="car-side-img car-colored" id="explorarColoredCar" />
+
+            <!-- Hotspots interactivos -->
+            <button class="hotspot" style="left: 22%; top: 46%;" data-part="MOTOR V8 HEMI" data-spec="6.4L // 485 HP // 475 LB-PIE">
+              <span class="hotspot-dot"></span>
+              <span class="hotspot-ring"></span>
+              <div class="hotspot-card">
+                <span class="hotspot-title">MOTOR V8 HEMI</span>
+                <span class="hotspot-data">6.4L // 485 HP // 475 LB-PIE</span>
+              </div>
+            </button>
+
+            <button class="hotspot" style="left: 18.7%; top: 72%;" data-part="FRENOS BREMBO" data-spec="6 PISTONES // DISCOS VENTILADOS 390 MM">
+              <span class="hotspot-dot"></span>
+              <span class="hotspot-ring"></span>
+              <div class="hotspot-card">
+                <span class="hotspot-title">FRENOS BREMBO</span>
+                <span class="hotspot-data">6 PISTONES // 390 MM</span>
+              </div>
+            </button>
+
+            <button class="hotspot" style="left: 78.7%; top: 72%;" data-part="RINES FORJADOS" data-spec='20" X 11" // ALUMINIO LIGERO'>
+              <span class="hotspot-dot"></span>
+              <span class="hotspot-ring"></span>
+              <div class="hotspot-card">
+                <span class="hotspot-title">RINES FORJADOS</span>
+                <span class="hotspot-data">20&quot; X 11&quot; // ALUMINIO</span>
+              </div>
+            </button>
+
+            <button class="hotspot" style="left: 89%; top: 64%;" data-part="ESCAPE ACTIVO" data-spec="DOBLE SALIDA // VÁLVULA ELECTRÓNICA">
+              <span class="hotspot-dot"></span>
+              <span class="hotspot-ring"></span>
+              <div class="hotspot-card">
+                <span class="hotspot-title">ESCAPE ACTIVO</span>
+                <span class="hotspot-data">DOBLE SALIDA // 98 dB</span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MODELOS -->
+    <section id="modelos" class="section modelos-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">02 // LÍNEA DE DESEMPEÑO</span>
+          <h2 class="section-title">MODELOS DODGE</h2>
+        </div>
+
+        <!-- Filtros simples -->
+        <div class="filters-bar" role="group" aria-label="Filtros de modelos">
+          <div class="filter-group">
+            <label for="filterType">TIPO</label>
+            <select id="filterType" class="filter-select">
+              <option value="all">Todos</option>
+              <option value="sedan">Sedán Muscle</option>
+              <option value="coupe">Coupé</option>
+              <option value="suv">SUV</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="filterPrice">PRECIO MÁXIMO</label>
+            <select id="filterPrice" class="filter-select">
+              <option value="all">Cualquier precio</option>
+              <option value="900000">Hasta $900,000 MXN</option>
+              <option value="1200000">Hasta $1,200,000 MXN</option>
+              <option value="2000000">Hasta $2,000,000 MXN</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="filterFuel">COMBUSTIBLE</label>
+            <select id="filterFuel" class="filter-select">
+              <option value="all">Todos</option>
+              <option value="gasolina">Gasolina V8 / V6</option>
+              <option value="hibrido">Híbrido / Eléctrico</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="models-grid" id="modelsGrid">
+          <!-- Tarjeta 1: Charger (Protagonista) -->
+          <article class="model-card featured-card" data-type="sedan" data-price="1099000" data-fuel="gasolina">
+            <div class="model-badge">PROTAGONISTA</div>
+            <div class="model-img-box">
+              <img src="assets/charger-side.jpg" alt="Dodge Charger R/T" class="model-card-img" />
+            </div>
+            <div class="model-info">
+              <h3 class="model-name">CHARGER R/T</h3>
+              <p class="model-meta">Sedán Muscle · Gasolina V8</p>
+              <p class="model-price">DESDE $1,099,000 MXN</p>
+              <div class="model-actions">
+                <a href="#configurador" class="btn btn-primary select-model-btn" data-model="Charger R/T">Personalizar</a>
+                <a href="#prueba-manejo" class="btn btn-outline schedule-model-btn" data-model="Charger R/T">Agendar prueba</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Tarjeta 2: Challenger -->
+          <article class="model-card" data-type="coupe" data-price="1185000" data-fuel="gasolina">
+            <div class="model-img-box">
+              <img src="assets/model-challenger.jpg" alt="Dodge Challenger Scat Pack" class="model-card-img" />
+            </div>
+            <div class="model-info">
+              <h3 class="model-name">CHALLENGER SCAT PACK</h3>
+              <p class="model-meta">Coupé · Gasolina V8</p>
+              <p class="model-price">DESDE $1,185,000 MXN</p>
+              <div class="model-actions">
+                <a href="#configurador" class="btn btn-primary select-model-btn" data-model="Challenger Scat Pack">Personalizar</a>
+                <a href="#prueba-manejo" class="btn btn-outline schedule-model-btn" data-model="Challenger Scat Pack">Agendar prueba</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Tarjeta 3: Hornet -->
+          <article class="model-card" data-type="suv" data-price="789000" data-fuel="hibrido">
+            <div class="model-img-box">
+              <img src="assets/model-hornet.jpg" alt="Dodge Hornet R/T PHEV" class="model-card-img" />
+            </div>
+            <div class="model-info">
+              <h3 class="model-name">HORNET R/T PHEV</h3>
+              <p class="model-meta">SUV · Híbrido Enchufable</p>
+              <p class="model-price">DESDE $789,000 MXN</p>
+              <div class="model-actions">
+                <a href="#configurador" class="btn btn-primary select-model-btn" data-model="Hornet R/T PHEV">Personalizar</a>
+                <a href="#prueba-manejo" class="btn btn-outline schedule-model-btn" data-model="Hornet R/T PHEV">Agendar prueba</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Tarjeta 4: Durango -->
+          <article class="model-card" data-type="suv" data-price="1490000" data-fuel="gasolina">
+            <div class="model-img-box">
+              <img src="assets/model-durango.jpg" alt="Dodge Durango SRT" class="model-card-img" />
+            </div>
+            <div class="model-info">
+              <h3 class="model-name">DURANGO SRT</h3>
+              <p class="model-meta">SUV · Gasolina V8</p>
+              <p class="model-price">DESDE $1,490,000 MXN</p>
+              <div class="model-actions">
+                <a href="#configurador" class="btn btn-primary select-model-btn" data-model="Durango SRT">Personalizar</a>
+                <a href="#prueba-manejo" class="btn btn-outline schedule-model-btn" data-model="Durango SRT">Agendar prueba</a>
+              </div>
+            </div>
+          </article>
+        </div>
+        <p id="noModelsMsg" class="no-results hidden">No hay modelos que coincidan con esos filtros.</p>
+      </div>
+    </section>
+
+    <!-- 4. CONFIGURADOR -->
+    <section id="configurador" class="section configurator-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">03 // ESTUDIO DE PERSONALIZACIÓN</span>
+          <h2 class="section-title">CONFIGURA TU CHARGER</h2>
+        </div>
+
+        <div class="configurator-layout">
+          <!-- Auto grande al centro/izquierda -->
+          <div class="configurator-stage">
+            <div class="stage-top-bar">
+              <span class="stage-tag" id="configModelLabel">DODGE CHARGER // R/T V8</span>
+              <span class="stage-tag">VISTA EN VIVO</span>
+            </div>
+
+            <div class="configurator-car-wrap">
+              <img src="assets/charger-side.jpg" alt="Dodge Charger Configurado" id="configCarImg" class="config-car-img" />
+            </div>
+
+            <!-- Precio total siempre visible y animado como odómetro -->
+            <div class="odometer-price-bar">
+              <div class="odometer-label">PRECIO TOTAL CONFIGURADO</div>
+              <div class="odometer-value" id="odometerPrice">$1,099,000 MXN</div>
+            </div>
+          </div>
+
+          <!-- Panel lateral de opciones -->
+          <aside class="configurator-panel">
+            <!-- Color de pintura -->
+            <div class="config-group">
+              <div class="config-group-header">
+                <h3>COLOR DE PINTURA</h3>
+                <span class="config-selected-name" id="selectedColorName">Rojo TorRed</span>
+              </div>
+              <div class="color-swatches">
+                <button class="swatch active" data-color="#D7141A" data-name="Rojo TorRed" data-price="0" style="background: #D7141A;" aria-label="Rojo TorRed"></button>
+                <button class="swatch" data-color="#5B2C86" data-name="Plum Crazy" data-price="18000" style="background: #5B2C86;" aria-label="Plum Crazy Morado"></button>
+                <button class="swatch" data-color="#76C820" data-name="Sublime" data-price="18000" style="background: #76C820;" aria-label="Sublime Verde Lima"></button>
+                <button class="swatch" data-color="#FF6A00" data-name="Go Mango" data-price="15000" style="background: #FF6A00;" aria-label="Go Mango Naranja"></button>
+                <button class="swatch" data-color="#141418" data-name="Pitch Black" data-price="0" style="background: #141418;" aria-label="Pitch Black Negro"></button>
+                <button class="swatch" data-color="#EAECEF" data-name="White Knuckle" data-price="0" style="background: #EAECEF;" aria-label="White Knuckle Blanco"></button>
+              </div>
+            </div>
+
+            <!-- Rines (3 opciones) -->
+            <div class="config-group">
+              <div class="config-group-header">
+                <h3>RINES</h3>
+                <span class="config-selected-name" id="selectedRimName">20" Satin Carbon</span>
+              </div>
+              <div class="option-pills" id="rimOptions">
+                <button class="pill-btn active" data-rim="20&quot; Satin Carbon" data-rim-color="#2A2B30" data-price="0">20" Satin Carbon (Incl.)</button>
+                <button class="pill-btn" data-rim="20&quot; Brass Monkey" data-rim-color="#8C6D3B" data-price="28000">20" Brass Monkey (+$28,000)</button>
+                <button class="pill-btn" data-rim="20&quot; Forged Black" data-rim-color="#111114" data-price="42000">20" Forged Black (+$42,000)</button>
+              </div>
+            </div>
+
+            <!-- Interior (2 opciones) -->
+            <div class="config-group">
+              <div class="config-group-header">
+                <h3>INTERIOR</h3>
+                <span class="config-selected-name" id="selectedInteriorName">Alcantara Negro</span>
+              </div>
+              <div class="option-pills" id="interiorOptions">
+                <button class="pill-btn active" data-interior="Alcantara Negro" data-interior-color="#1A1A1E" data-price="0">Alcantara Negro (Incl.)</button>
+                <button class="pill-btn" data-interior="Piel Nappa Rojo Demonic" data-interior-color="#9B0B10" data-price="35000">Piel Nappa Rojo (+$35,000)</button>
+              </div>
+            </div>
+
+            <!-- Versión -->
+            <div class="config-group">
+              <div class="config-group-header">
+                <h3>VERSIÓN</h3>
+                <span class="config-selected-name" id="selectedTrimName">R/T V8 (420 HP)</span>
+              </div>
+              <div class="option-pills" id="trimOptions">
+                <button class="pill-btn active" data-trim="R/T V8 (420 HP)" data-base="1099000">R/T V8 · $1,099,000</button>
+                <button class="pill-btn" data-trim="Scat Pack (485 HP)" data-base="1285000">Scat Pack · $1,285,000</button>
+                <button class="pill-btn" data-trim="SRT Hellcat (717 HP)" data-base="1790000">SRT Hellcat · $1,790,000</button>
+              </div>
+            </div>
+
+            <a href="#cotizacion" class="btn btn-primary btn-lg btn-block" id="goToQuoteBtn">VER COTIZACIÓN</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. COTIZACIÓN -->
+    <section id="cotizacion" class="section quote-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">04 // CERTIFICADO DE CONFIGURACIÓN</span>
+          <h2 class="section-title">TU COTIZACIÓN OFICIAL</h2>
+        </div>
+
+        <div class="certificate-card" id="certificateCard">
+          <div class="certificate-header">
+            <div>
+              <div class="cert-brand">DODGE // DIVISIÓN DE INGENIERÍA</div>
+              <div class="cert-folio">FOLIO: <span id="certFolio">DG-2026-8492</span></div>
+            </div>
+            <div class="cert-stamp">APROBADO // 2026</div>
+          </div>
+
+          <div class="certificate-body">
+            <div class="cert-specs-list">
+              <div class="cert-row">
+                <span>VERSIÓN</span>
+                <strong id="quoteTrim">R/T V8 (420 HP)</strong>
+              </div>
+              <div class="cert-row">
+                <span>PINTURA EXTERIOR</span>
+                <strong id="quoteColor">Rojo TorRed</strong>
+              </div>
+              <div class="cert-row">
+                <span>RINES</span>
+                <strong id="quoteRim">20" Satin Carbon</strong>
+              </div>
+              <div class="cert-row">
+                <span>INTERIOR</span>
+                <strong id="quoteInterior">Alcantara Negro</strong>
+              </div>
+              <div class="cert-row cert-total-row">
+                <span>PRECIO TOTAL</span>
+                <strong id="quoteTotal">$1,099,000 MXN</strong>
+              </div>
+            </div>
+
+            <!-- Calculadora de financiamiento simple -->
+            <div class="finance-box">
+              <h3>CALCULADORA DE FINANCIAMIENTO</h3>
+              <div class="finance-controls">
+                <div class="finance-field">
+                  <label for="downPaymentRange">ENGANCHE (<span id="downPaymentPct">20%</span>)</label>
+                  <input type="range" id="downPaymentRange" min="10" max="60" step="5" value="20" />
+                  <span class="mono-sub" id="downPaymentAmount">$219,800 MXN</span>
+                </div>
+
+                <div class="finance-field">
+                  <label for="termSelect">PLAZO</label>
+                  <select id="termSelect" class="filter-select">
+                    <option value="24">24 meses</option>
+                    <option value="36">36 meses</option>
+                    <option value="48" selected>48 meses</option>
+                    <option value="60">60 meses</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="monthly-result">
+                <span>MENSUALIDAD ESTIMADA*</span>
+                <strong id="monthlyPayment">$22,895 MXN / mes</strong>
+              </div>
+              <p class="finance-note">*Cálculo ilustrativo con tasa anual fija de 12.9% para fines escolares.</p>
+            </div>
+          </div>
+
+          <div class="certificate-footer">
+            <button type="button" class="btn btn-primary btn-lg" id="downloadPdfBtn">DESCARGAR PDF</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. AGENDAR PRUEBA DE MANEJO -->
+    <section id="prueba-manejo" class="section testdrive-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">05 // EXPERIENCIA EN PISTA Y CALLE</span>
+          <h2 class="section-title">AGENDA TU PRUEBA DE MANEJO</h2>
+        </div>
+
+        <div class="wizard-container">
+          <!-- Indicador de pasos -->
+          <div class="wizard-steps" aria-label="Pasos del formulario">
+            <div class="step-pill active" data-step="1">1. Modelo</div>
+            <div class="step-pill" data-step="2">2. Sucursal</div>
+            <div class="step-pill" data-step="3">3. Fecha y hora</div>
+            <div class="step-pill" data-step="4">4. Tus datos</div>
+            <div class="step-pill" data-step="5">5. Confirmar</div>
+          </div>
+
+          <form id="testDriveForm" novalidate>
+            <!-- Paso 1: Modelo -->
+            <div class="wizard-panel active" data-panel="1">
+              <h3>1. ELIGE TU MODELO</h3>
+              <div class="form-grid">
+                <label class="radio-card">
+                  <input type="radio" name="tdModel" value="Charger R/T" checked />
+                  <span>CHARGER R/T</span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="tdModel" value="Challenger Scat Pack" />
+                  <span>CHALLENGER SCAT PACK</span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="tdModel" value="Hornet R/T PHEV" />
+                  <span>HORNET R/T PHEV</span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="tdModel" value="Durango SRT" />
+                  <span>DURANGO SRT</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Paso 2: Sucursal (Mapa con puntos) -->
+            <div class="wizard-panel" data-panel="2">
+              <h3>2. SELECCIONA UNA SUCURSAL EN EL MAPA</h3>
+              <div class="branch-map">
+                <div class="map-grid-bg" aria-hidden="true"></div>
+                <button type="button" class="map-pin active" style="left: 28%; top: 38%;" data-branch="Dodge Polanco — CDMX">
+                  <span class="pin-dot"></span>
+                  <span class="pin-label">Polanco, CDMX</span>
+                </button>
+                <button type="button" class="map-pin" style="left: 52%; top: 28%;" data-branch="Dodge Valle Oriente — Monterrey">
+                  <span class="pin-dot"></span>
+                  <span class="pin-label">Valle Oriente, MTY</span>
+                </button>
+                <button type="button" class="map-pin" style="left: 72%; top: 58%;" data-branch="Dodge Andares — Guadalajara">
+                  <span class="pin-dot"></span>
+                  <span class="pin-label">Andares, GDL</span>
+                </button>
+              </div>
+              <p class="selected-branch-text">Sucursal elegida: <strong id="selectedBranchDisplay">Dodge Polanco — CDMX</strong></p>
+              <input type="hidden" id="tdBranch" value="Dodge Polanco — CDMX" />
+            </div>
+
+            <!-- Paso 3: Fecha y hora -->
+            <div class="wizard-panel" data-panel="3">
+              <h3>3. ELIGE FECHA Y HORA</h3>
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="tdDate">FECHA</label>
+                  <input type="date" id="tdDate" required />
+                  <span class="field-error" id="errDate"></span>
+                </div>
+                <div class="form-field">
+                  <label for="tdTime">HORARIO</label>
+                  <select id="tdTime" required>
+                    <option value="">Selecciona un horario</option>
+                    <option value="10:00 AM">10:00 AM</option>
+                    <option value="12:30 PM">12:30 PM</option>
+                    <option value="03:00 PM">03:00 PM</option>
+                    <option value="05:30 PM">05:30 PM</option>
+                  </select>
+                  <span class="field-error" id="errTime"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Paso 4: Tus datos -->
+            <div class="wizard-panel" data-panel="4">
+              <h3>4. TUS DATOS DE CONTACTO</h3>
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="tdName">NOMBRE COMPLETO</label>
+                  <input type="text" id="tdName" placeholder="Ej. Carlos Mendoza" required />
+                  <span class="field-error" id="errName"></span>
+                </div>
+                <div class="form-field">
+                  <label for="tdEmail">CORREO ELECTRÓNICO</label>
+                  <input type="email" id="tdEmail" placeholder="carlos@ejemplo.com" required />
+                  <span class="field-error" id="errEmail"></span>
+                </div>
+                <div class="form-field">
+                  <label for="tdPhone">TELÉFONO (10 DÍGITOS)</label>
+                  <input type="tel" id="tdPhone" placeholder="5512345678" required />
+                  <span class="field-error" id="errPhone"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Paso 5: Confirmar -->
+            <div class="wizard-panel" data-panel="5">
+              <h3>5. CONFIRMA TU RESERVACIÓN</h3>
+              <div class="confirm-summary" id="confirmSummary">
+                <!-- Se llena con JS -->
+              </div>
+            </div>
+
+            <!-- Pantalla final de confirmación -->
+            <div class="wizard-panel" id="confirmationScreen" data-panel="6">
+              <div class="reserved-box">
+                <div class="reserved-stamp">RESERVADO</div>
+                <img src="assets/charger-blueprint.jpg" alt="Plano técnico Dodge Charger" class="reserved-blueprint-img" />
+                <h3>¡PRUEBA DE MANEJO CONFIRMADA!</h3>
+                <p id="finalBookingDetails">Te esperamos en la sucursal seleccionada.</p>
+                <button type="button" class="btn btn-outline" id="resetWizardBtn">AGENDAR OTRA PRUEBA</button>
+              </div>
+            </div>
+
+            <div class="wizard-nav" id="wizardNav">
+              <button type="button" class="btn btn-outline" id="prevStepBtn" disabled>ANTERIOR</button>
+              <button type="button" class="btn btn-primary" id="nextStepBtn">SIGUIENTE</button>
+              <button type="submit" class="btn btn-primary hidden" id="submitWizardBtn">CONFIRMAR RESERVACIÓN</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. FOOTER -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <div class="logo-text">DODGE <span class="logo-slash">//</span></div>
+        <p class="footer-desc">Rediseño conceptual de concesionaria premium con estética de plano técnico.</p>
+      </div>
+      <div class="footer-col">
+        <h4>ENLACES</h4>
+        <ul>
+          <li><a href="#modelos">Modelos</a></li>
+          <li><a href="#configurador">Mi Dodge</a></li>
+          <li><a href="#cotizacion">Cotización</a></li>
+          <li><a href="#prueba-manejo">Agendar Prueba</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>SUCURSALES</h4>
+        <ul>
+          <li>Polanco, CDMX</li>
+          <li>Valle Oriente, Monterrey</li>
+          <li>Andares, Guadalajara</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>REDES SOCIALES</h4>
+        <ul>
+          <li><a href="#hero">Instagram</a></li>
+          <li><a href="#hero">YouTube</a></li>
+          <li><a href="#hero">X / Twitter</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Proyecto escolar. No es un sitio oficial de Dodge.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
